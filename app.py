@@ -9,7 +9,7 @@ st.set_page_config(
 
 # Register the detector page
 detector_page = st.Page(
-    "pages/1_SMS_Detector.py",
+    "pages/sms_detector.py",
     title="SMS Detector",
     icon="📩"
 )
