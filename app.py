@@ -8,24 +8,10 @@ st.set_page_config(
     layout="centered"
 )
 
-# ---------------- CHECK PROJECT FILES ----------------
+# ---------------- CHECK DETECTOR PAGE ----------------
 
 project_root = Path(__file__).resolve().parent
-
-st.write("Project root files:", [
-    p.name for p in project_root.iterdir()
-])
-
-pages_dir = project_root / "pages"
-
-if pages_dir.exists():
-    st.write("Pages folder files:", [
-        p.name for p in pages_dir.iterdir()
-    ])
-else:
-    st.error("The pages folder does not exist.")
-
-detector_file = pages_dir / "sms_detector.py"
+detector_file = project_root / "pages" / "sms_detector.py"
 
 if not detector_file.is_file():
     st.error(f"Detector page not found at: {detector_file}")
@@ -158,7 +144,8 @@ welcome = st.Page(
     welcome_page,
     title="Welcome",
     icon="📩",
-    default=True
+    default=True,
+    url_path="welcome"
 )
 
 pg = st.navigation(
