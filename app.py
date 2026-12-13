@@ -103,8 +103,11 @@ whether a message is <b>Spam</b> or <b>Not Spam</b>.
 
 # Get Started button
 st.write("")
-if st.button("Get Started →", use_container_width=True):
-    st.switch_page("pages/1_SMS_Detector.py")
+st.page_link(
+    "pages/1_SMS_Detector.py",
+    label="Get Started →",
+    use_container_width=True
+)
 
 
 # Footer
