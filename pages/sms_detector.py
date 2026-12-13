@@ -161,7 +161,7 @@ div[data-testid="stButton"]:has(button[kind="secondary"]) button:hover {
 # ---------------- BACK TO WELCOME BUTTON ----------------
 
 if st.button("← Back to Welcome", type="secondary"):
-    st.switch_page("welcome")
+    st.switch_page("app.py")
 
 # ---------------- LOAD TRAINED MODEL ----------------
 
