@@ -17,14 +17,6 @@ if not detector_file.is_file():
     st.error(f"Detector page not found at: {detector_file}")
     st.stop()
 
-# ---------------- REGISTER DETECTOR PAGE ----------------
-
-welcome = st.Page(
-    welcome_page,
-    title="Welcome",
-    icon="📩",
-    default=True
-)
 
 # ---------------- WELCOME PAGE ----------------
 
@@ -126,7 +118,7 @@ def welcome_page():
     st.write("")
 
     if st.button("Get Started →", use_container_width=True):
-        st.switch_page(detector_page)
+        st.switch_page("pages/sms_detector.py")
 
     # Footer
     st.markdown("""
@@ -139,21 +131,6 @@ def welcome_page():
     st.caption("SmartSMS | AI-Based SMS Spam Detection System")
 
 
-# ---------------- REGISTER BOTH PAGES ----------------
+# ---------------- DISPLAY WELCOME PAGE ----------------
 
-welcome = st.Page(
-    welcome_page,
-    title="Welcome",
-    icon="📩",
-    default=True,
-    url_path="welcome"
-)
-
-pg = st.navigation(
-    [welcome, detector_page],
-    position="hidden"
-)
-
-# ---------------- RUN APPLICATION ----------------
-
-pg.run()
+welcome_page()
