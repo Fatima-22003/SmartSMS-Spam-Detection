@@ -1,5 +1,6 @@
 
 import streamlit as st
+from pathlib import Path
 
 st.set_page_config(
     page_title="SmartSMS | Welcome",
@@ -7,9 +8,20 @@ st.set_page_config(
     layout="centered"
 )
 
-# Register the detector page
+# Register the detector page using its absolute path
+detector_file = (
+    Path(__file__).resolve().parent
+    / "pages"
+    / "sms_detector.py"
+)
+
+# Check whether the detector file exists
+if not detector_file.is_file():
+    st.error(f"Detector page not found at: {detector_file}")
+    st.stop()
+
 detector_page = st.Page(
-    "pages/sms_detector.py",
+    detector_file,
     title="SMS Detector",
     icon="📩"
 )
