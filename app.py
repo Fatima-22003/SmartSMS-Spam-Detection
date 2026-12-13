@@ -19,10 +19,11 @@ if not detector_file.is_file():
 
 # ---------------- REGISTER DETECTOR PAGE ----------------
 
-detector_page = st.Page(
-    detector_file,
-    title="SMS Detector",
-    icon="📩"
+welcome = st.Page(
+    welcome_page,
+    title="Welcome",
+    icon="📩",
+    default=True
 )
 
 # ---------------- WELCOME PAGE ----------------
