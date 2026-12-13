@@ -8,17 +8,30 @@ st.set_page_config(
     layout="centered"
 )
 
-# Register the detector page using its absolute path
-detector_file = (
-    Path(__file__).resolve().parent
-    / "pages"
-    / "sms_detector.py"
-)
+# ---------------- CHECK PROJECT FILES ----------------
 
-# Check whether the detector file exists
+project_root = Path(__file__).resolve().parent
+
+st.write("Project root files:", [
+    p.name for p in project_root.iterdir()
+])
+
+pages_dir = project_root / "pages"
+
+if pages_dir.exists():
+    st.write("Pages folder files:", [
+        p.name for p in pages_dir.iterdir()
+    ])
+else:
+    st.error("The pages folder does not exist.")
+
+detector_file = pages_dir / "sms_detector.py"
+
 if not detector_file.is_file():
     st.error(f"Detector page not found at: {detector_file}")
     st.stop()
+
+# ---------------- REGISTER DETECTOR PAGE ----------------
 
 detector_page = st.Page(
     detector_file,
@@ -26,8 +39,8 @@ detector_page = st.Page(
     icon="📩"
 )
 
+# ---------------- WELCOME PAGE ----------------
 
-# Welcome page
 def welcome_page():
 
     # Custom CSS
@@ -106,7 +119,6 @@ def welcome_page():
     </style>
     """, unsafe_allow_html=True)
 
-
     # Welcome page design
     st.markdown("""
     <div class="welcome-box">
@@ -123,13 +135,11 @@ def welcome_page():
     </div>
     """, unsafe_allow_html=True)
 
-
     # Get Started button
     st.write("")
 
     if st.button("Get Started →", use_container_width=True):
         st.switch_page(detector_page)
-
 
     # Footer
     st.markdown("""
@@ -142,7 +152,8 @@ def welcome_page():
     st.caption("SmartSMS | AI-Based SMS Spam Detection System")
 
 
-# Register both pages
+# ---------------- REGISTER BOTH PAGES ----------------
+
 welcome = st.Page(
     welcome_page,
     title="Welcome",
@@ -155,5 +166,6 @@ pg = st.navigation(
     position="hidden"
 )
 
-# Run the selected page
+# ---------------- RUN APPLICATION ----------------
+
 pg.run()
